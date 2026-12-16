@@ -1,21 +1,20 @@
 # Implementation status
 
-This status records what exists in source, not a claim that the OS is production-ready.
+## Verified
+- Rust workspace and freestanding x86_64 target configuration are in the repository.
+- UEFI bootloader API kernel entry point is present.
+- Minimal COM1 serial output and VGA text-mode diagnostics are present.
+- CPU halt and interrupt enable/disable wrappers are present.
+- BootInfo diagnostic reporting is present.
+- GitHub Actions cross-target `cargo check` completed successfully on the latest recorded push workflow run.
+- Vercel information portal deployment is READY.
 
-## Implemented in the repository
-- Rust workspace and freestanding x86_64 target configuration.
-- UEFI bootloader API kernel entry point.
-- Minimal COM1 serial output and VGA text-mode diagnostics.
-- CPU halt and interrupt enable/disable wrappers.
-- BootInfo diagnostic reporting.
-- GitHub Actions cross-target compile check.
-- Vercel-hosted informational portal.
+## Not yet verified / not implemented
+- No QEMU + OVMF boot result or installable ISO has been verified.
+- No physical/virtual memory manager, heap, scheduler or syscall ABI.
+- No complete exception/interrupt descriptor tables.
+- No storage/input driver suite, VFS, filesystem or TCP/IP stack.
+- No user-space process isolation, package manager, native desktop or installer.
+- No signed update pipeline or stable hardware compatibility matrix.
 
-## Still required for a bootable release
-- Pin and integrate a compatible bootloader image-builder version.
-- Build a UEFI disk image and boot it in QEMU with OVMF.
-- Add exception/interrupt descriptor tables and a real panic report.
-- Implement physical memory allocation, paging, heap, and a scheduler.
-- Add storage/input drivers, VFS, networking, security boundaries, and desktop.
-
-A green compile check does not prove successful firmware boot or hardware compatibility.
+A successful compile check is not proof of successful firmware boot. Do not describe this repository as a finished or production-ready operating system yet.
